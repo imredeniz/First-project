@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imre Deniz — Autonomy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --skool-purple: #7c3aed;
+      --skool-purple-light: #a855f7;
+      --yt-red: #ff0000;
+      --yt-red-light: #ff4444;
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --text: #f0f0f8;
+      --muted: #8888aa;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated background ── */
+    .bg-glow {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(124,58,237,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(255,68,68,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 60% 10%, rgba(168,85,247,0.08) 0%, transparent 60%);
+      animation: bgShift 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgShift {
+      0%   { opacity: 1; transform: scale(1); }
+      100% { opacity: 0.85; transform: scale(1.05); }
+    }
+
+    /* ── Layout ── */
+    .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(10,10,15,0.7);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo {
+      font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #c084fc, #818cf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; gap: 12px; }
+    .nav-btn {
+      padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .nav-btn.skool {
+      background: linear-gradient(135deg, var(--skool-purple), var(--skool-purple-light));
+      color: #fff; box-shadow: 0 0 16px rgba(124,58,237,0.4);
+    }
+    .nav-btn.skool:hover { transform: translateY(-1px); box-shadow: 0 4px 24px rgba(124,58,237,0.55); }
+    .nav-btn.yt {
+      background: linear-gradient(135deg, #b91c1c, var(--yt-red-light));
+      color: #fff; box-shadow: 0 0 16px rgba(255,0,0,0.3);
+    }
+    .nav-btn.yt:hover { transform: translateY(-1px); box-shadow: 0 4px 24px rgba(255,0,0,0.45); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 110px 0 80px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.35);
+      color: #c084fc; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 6px 16px; border-radius: 50px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900; letter-spacing: -0.04em; line-height: 1.05;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, #c084fc 0%, #818cf8 40%, #67e8f9 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      margin-top: 24px; font-size: 1.15rem; color: var(--muted); max-width: 600px;
+      margin-left: auto; margin-right: auto; line-height: 1.7;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-ctas {
+      margin-top: 44px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 34px; border-radius: 50px; font-size: 1rem; font-weight: 700;
+      text-decoration: none; transition: all 0.25s; border: none; cursor: pointer;
+    }
+    .cta-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .cta-btn.primary {
+      background: linear-gradient(135deg, var(--skool-purple), var(--skool-purple-light));
+      color: #fff; box-shadow: 0 0 30px rgba(124,58,237,0.45);
+    }
+    .cta-btn.primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 40px rgba(124,58,237,0.6); }
+    .cta-btn.secondary {
+      background: linear-gradient(135deg, #991b1b, #ef4444);
+      color: #fff; box-shadow: 0 0 30px rgba(239,68,68,0.35);
+    }
+    .cta-btn.secondary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 40px rgba(239,68,68,0.5); }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      margin-top: 72px; padding: 32px 0;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .stats-bar .container { display: flex; justify-content: center; gap: clamp(32px, 6vw, 80px); flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-value {
+      font-size: 2.2rem; font-weight: 900; letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #c084fc, #818cf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── Cards section ── */
+    .cards { padding: 100px 0; }
+    .section-label {
+      text-align: center; font-size: 0.8rem; font-weight: 600;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px;
+    }
+    .section-title {
+      text-align: center; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800;
+      letter-spacing: -0.035em; margin-bottom: 56px;
+    }
+    .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    @media (max-width: 700px) { .cards-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 36px 36px;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 24px;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .card.skool-card::before { background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(168,85,247,0.06)); }
+    .card.yt-card::before   { background: linear-gradient(135deg, rgba(255,0,0,0.1), rgba(255,68,68,0.05)); }
+    .card:hover { transform: translateY(-6px); }
+    .card.skool-card:hover { box-shadow: 0 20px 60px rgba(124,58,237,0.25); border-color: rgba(124,58,237,0.4); }
+    .card.yt-card:hover    { box-shadow: 0 20px 60px rgba(255,0,0,0.18); border-color: rgba(255,68,68,0.4); }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 60px; height: 60px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 24px;
+      flex-shrink: 0;
+    }
+    .card-icon.skool { background: linear-gradient(135deg, var(--skool-purple), var(--skool-purple-light)); box-shadow: 0 8px 24px rgba(124,58,237,0.4); }
+    .card-icon.yt    { background: linear-gradient(135deg, #b91c1c, var(--yt-red-light)); box-shadow: 0 8px 24px rgba(255,0,0,0.35); }
+    .card-icon svg { width: 28px; height: 28px; fill: #fff; }
+
+    .card-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 50px; margin-bottom: 14px;
+    }
+    .card-tag.skool { background: rgba(124,58,237,0.2); color: #c084fc; border: 1px solid rgba(124,58,237,0.35); }
+    .card-tag.yt    { background: rgba(255,0,0,0.15); color: #fc8080; border: 1px solid rgba(255,68,68,0.3); }
+
+    .card h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .card p  { font-size: 0.95rem; color: var(--muted); line-height: 1.7; flex-grow: 1; }
+
+    .card-features { list-style: none; margin: 20px 0 28px; display: flex; flex-direction: column; gap: 10px; }
+    .card-features li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #ccc; }
+    .card-features li::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .skool-card .card-features li::before { background: var(--skool-purple-light); }
+    .yt-card    .card-features li::before { background: var(--yt-red-light); }
+
+    .card-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 700;
+      transition: all 0.2s; margin-top: auto; align-self: flex-start;
+    }
+    .card-cta svg { width: 16px; height: 16px; }
+    .skool-card .card-cta { background: linear-gradient(135deg, var(--skool-purple), var(--skool-purple-light)); color: #fff; box-shadow: 0 4px 16px rgba(124,58,237,0.35); }
+    .yt-card    .card-cta { background: linear-gradient(135deg, #b91c1c, var(--yt-red-light)); color: #fff; box-shadow: 0 4px 16px rgba(255,0,0,0.3); }
+    .card:hover .card-cta { transform: translateX(4px); }
+
+    /* ── About strip ── */
+    .about { padding: 80px 0; }
+    .about-inner {
+      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(99,102,241,0.08));
+      border: 1px solid rgba(124,58,237,0.25);
+      border-radius: 28px; padding: 56px 48px;
+      display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center;
+    }
+    @media (max-width: 700px) {
+      .about-inner { grid-template-columns: 1fr; padding: 40px 28px; }
+      .about-ctas { justify-content: flex-start !important; }
+    }
+    .about-inner h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 12px; }
+    .about-inner p  { color: var(--muted); line-height: 1.7; font-size: 0.98rem; }
+    .about-ctas { display: flex; flex-direction: column; gap: 12px; justify-content: center; flex-shrink: 0; }
+    .about-ctas a {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 22px; border-radius: 50px; font-size: 0.88rem; font-weight: 700;
+      text-decoration: none; white-space: nowrap; transition: all 0.2s;
+    }
+    .about-ctas a svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .about-ctas a.skool { background: linear-gradient(135deg, var(--skool-purple), var(--skool-purple-light)); color: #fff; box-shadow: 0 4px 20px rgba(124,58,237,0.4); }
+    .about-ctas a.yt    { background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff; box-shadow: 0 4px 20px rgba(239,68,68,0.35); }
+    .about-ctas a:hover { transform: translateY(-2px) scale(1.03); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0; text-align: center;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    footer a { color: #a78bfa; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <span class="nav-logo">Imre Deniz</span>
+    <div class="nav-links">
+      <a class="nav-btn skool" href="https://www.skool.com/imre-deniz-autonomy-4700" target="_blank" rel="noopener">Community</a>
+      <a class="nav-btn yt"    href="https://www.youtube.com/@imre-deniz"             target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Build Your Autonomy</div>
+    <h1>
+      Learn. Build.<br>
+      <span class="gradient">Live on Your Terms.</span>
+    </h1>
+    <p class="hero-sub">
+      Join a community of builders and entrepreneurs learning how to create real freedom — through mindset, skills, and systems that work without you.
+    </p>
+    <div class="hero-ctas">
+      <a class="cta-btn primary" href="https://www.skool.com/imre-deniz-autonomy-4700" target="_blank" rel="noopener">
+        <!-- Skool S icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-1-13v2H9v2h2v4h2v-4h2V9h-2V7h-2z"/></svg>
+        Join the Community
+      </a>
+      <a class="cta-btn secondary" href="https://www.youtube.com/@imre-deniz" target="_blank" rel="noopener">
+        <!-- YouTube play icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        Watch on YouTube
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="cards">
+  <div class="container">
+    <p class="section-label reveal">Where to find me</p>
+    <h2 class="section-title reveal">Two places to level up</h2>
+    <div class="cards-grid">
+
+      <!-- Skool Card -->
+      <a class="card skool-card reveal" href="https://www.skool.com/imre-deniz-autonomy-4700" target="_blank" rel="noopener">
+        <div class="card-icon skool">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-9v-2h9v2zm0-4h-9v-2h9v2zm-3-4H7.5V6.5H13.5V8.5z"/></svg>
+        </div>
+        <span class="card-tag skool">Skool Community</span>
+        <h3>Autonomy Community</h3>
+        <p>A private, high-signal space for people who want to engineer real freedom in their lives. Get direct access, ask questions, and grow alongside like-minded builders.</p>
+        <ul class="card-features">
+          <li>Private community &amp; courses</li>
+          <li>Direct access to Imre</li>
+          <li>Weekly live sessions &amp; Q&amp;A</li>
+          <li>Accountability &amp; peer support</li>
+        </ul>
+        <span class="card-cta">
+          Join Free
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h8.586l-2.293-2.293 1.414-1.414L14.414 8l-3.707 3.707-1.414-1.414L11.586 8H3z"/></svg>
+        </span>
+      </a>
+
+      <!-- YouTube Card -->
+      <a class="card yt-card reveal" href="https://www.youtube.com/@imre-deniz" target="_blank" rel="noopener">
+        <div class="card-icon yt">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </div>
+        <span class="card-tag yt">YouTube Channel</span>
+        <h3>@imre-deniz</h3>
+        <p>Videos on autonomy, entrepreneurship, mindset, and building the life you actually want. Honest, practical, no fluff — just the stuff that actually moves the needle.</p>
+        <ul class="card-features">
+          <li>Entrepreneurship &amp; mindset</li>
+          <li>Practical frameworks &amp; strategies</li>
+          <li>Behind-the-scenes &amp; vlogs</li>
+          <li>Free, always</li>
+        </ul>
+        <span class="card-cta">
+          Subscribe Now
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h8.586l-2.293-2.293 1.414-1.414L14.414 8l-3.707 3.707-1.414-1.414L11.586 8H3z"/></svg>
+        </span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="about">
+  <div class="container">
+    <div class="about-inner reveal">
+      <div>
+        <h2>Ready to start building your autonomy?</h2>
+        <p>Whether you prefer learning through video or want the depth of a community, there's a place for you. Pick your path — or join both.</p>
+      </div>
+      <div class="about-ctas">
+        <a class="skool" href="https://www.skool.com/imre-deniz-autonomy-4700" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-9v-2h9v2zm0-4h-9v-2h9v2zm-3-4H7.5V6.5H13.5V8.5z"/></svg>
+          Join Community
+        </a>
+        <a class="yt" href="https://www.youtube.com/@imre-deniz" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          Watch YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>
+      &copy; 2026 Imre Deniz &nbsp;·&nbsp;
+      <a href="https://www.skool.com/imre-deniz-autonomy-4700" target="_blank" rel="noopener">Community</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.youtube.com/@imre-deniz" target="_blank" rel="noopener">YouTube</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
